@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.headlights {
+  padding: 80px 5%;
+  background: #111;
+  color: white;
+}
+
+.headlights h2 {
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+/* Carousel layout */
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Navigation buttons */
+.nav-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.nav-btn.left {
+  margin-right: 20px;
+}
+
+.nav-btn.right {
+  margin-left: 20px;
+}
+
+.right {
+  width: 42px;
+}
+
+/* Cards container */
+.cards {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card */
+.card {
+  position: absolute;
+  width: 520px;
+  background: #222;
+  padding: 20px;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.6s ease;
+}
+
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 16px 0 8px;
+}
+
+.card p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Button */
+.know-more {
+  margin-top: 20px;
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Active / prev / next states */
+.card.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 3;
+}
+
+.card.prev {
+  opacity: 0.4;
+  transform: translateX(-320px) scale(0.85);
+  z-index: 1;
+}
+
+.card.next {
+  opacity: 0.4;
+  transform: translateX(320px) scale(0.85);
+  z-index: 1;
+}

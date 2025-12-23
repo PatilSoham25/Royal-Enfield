@@ -1,0 +1,88 @@
+.footer {
+  background-color: #000;  /* black background */
+  color: #fff;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  flex: 1 1 200px;  /* flexible width */
+  margin: 10px;
+  min-width: 180px;
+}
+
+.footer-column h4 {
+  margin-bottom: 15px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footer-column a {
+  display: block;
+  color: #ccc;
+  text-decoration: none;
+  margin-bottom: 10px;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-column a:hover {
+  color: #fff;
+}
+
+.second-part {
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Align icons with text */
+.footer-contact .contact-item {
+  display: flex;
+  align-items: center;   /* vertical alignment */
+  justify-content: center; /* center horizontally if needed */
+  gap: 8px;              /* space between icon and text */
+  margin: 0.3rem 0;
+}
+
+/* Optional: resize Lucide icons */
+.footer-contact .contact-item .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2; /* makes icon strokes visible */
+}
+
+.footer-contact p {
+  margin: 0.3rem 0;
+}
+
+.footer-social {
+  margin: 1rem 0;
+}
+
+.social-icon {
+  margin: 0 5px;
+  display: inline-block;
+  padding: 0.3rem 0.5rem;
+  background-color: #333;
+  border-radius: 5px;
+}
+
+.footer-links p {
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-copy p {
+  margin: 0.2rem 0;
+  font-size: 0.8rem;
+}
