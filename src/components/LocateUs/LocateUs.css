@@ -1,10 +1,19 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 .locate-us {
   position: relative;
   height: 70vh;
+  width: 100vw; /* Ensure full viewport width */
   background-image: url("https://www.royalenfield.com/content/dam/royal-enfield/india/digitalMagazine/volume-6/slide-3/550x400.jpg");
   background-size: cover;
   background-position: center;
   color: white;
+  overflow: hidden; /* Prevent scrollbars from overlay or gaps */
 }
 
 /* Dark overlay */
@@ -12,6 +21,7 @@
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.65);
+  pointer-events: none; /* Overlay won't block interactions */
 }
 
 /* Main layout */
@@ -23,27 +33,33 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 6%;
+  flex-wrap: wrap; /* For responsiveness */
+  gap: 20px;
+  will-change: transform, opacity; /* optimize motion animations */
 }
 
 /* Left text */
 .locate-us .left {
   max-width: 420px;
+  will-change: transform, opacity;
 }
 
 .locate-us .left h2 {
-  font-size: 40px;
+  font-size: clamp(24px, 5vw, 40px); /* Responsive font */
   margin-bottom: 16px;
 }
 
 .locate-us .left p {
-  font-size: 15px;
+  font-size: clamp(12px, 1.2vw, 15px);
   line-height: 1.6;
   opacity: 0.9;
 }
 
 /* Right search */
 .locate-us .right {
-  width: 420px;
+  width: 100%;
+  max-width: 420px;
+  will-change: transform, opacity;
 }
 
 .locate-us .right label {
@@ -60,14 +76,24 @@
 .locate-us .search-box input {
   width: 100%;
   padding: 14px 44px 14px 14px;
-  background: black;
+  background: rgba(0,0,0,0.8);
   border: none;
   color: white;
   font-size: 14px;
+  border-radius: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .locate-us .search-box input::placeholder {
   color: #aaa;
+}
+
+/* Framer Motion: hover / focus animation for input */
+.locate-us .search-box input:hover,
+.locate-us .search-box input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 8px rgba(255,255,255,0.4);
+  outline: none;
 }
 
 .locate-us .icon {
@@ -87,6 +113,7 @@
 .locate-us .buttons {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap; /* Responsive wrap */
 }
 
 .locate-us .buttons button {
@@ -96,10 +123,33 @@
   border: 1px solid #444;
   color: white;
   cursor: pointer;
-  transition: 0.3s;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: transform 0.2s ease, background 0.3s, color 0.3s;
 }
 
+/* Framer Motion: hover animation for buttons */
 .locate-us .buttons button:hover {
+  transform: scale(1.05);
   background: white;
   color: black;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .locate-us .locate-content {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .locate-us .left,
+  .locate-us .right {
+    max-width: 100%;
+  }
+
+  .locate-us .buttons button {
+    flex: 1 1 100%;
+  }
 }

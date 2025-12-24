@@ -1,128 +1,190 @@
 * {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+/* ================= HERO SLIDER ================= */
 
 .hero-slider {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
 }
+
+/* ================= SLIDES ================= */
 
 .slides {
-    width: 100%;
-    height: 100%;
-    position: relative;
+  position: absolute;
+  inset: 0;
 }
 
+/* Single animated slide (Framer Motion controls visibility) */
 .slide {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: opacity 0.8s ease-in-out;
-    opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.slide.active {
-    opacity: 1;
-    z-index: 1;
+/* Dark cinematic overlay */
+.hero-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.25)
+  );
+  z-index: 1;
 }
+
+/* ================= HERO CONTENT ================= */
 
 .hero-content {
-    position: absolute;
-    top: 40%;
-    left: 8%;
-    color: white;
-    z-index: 2;
+  position: absolute;
+  top: 45%;
+  left: 8%;
+  transform: translateY(-50%);
+  color: white;
+  z-index: 2;
+  max-width: 600px;
 }
 
 .hero-content h1 {
-    font-size: 56px;
-    font-weight: 500;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
+  font-size: 56px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  letter-spacing: 2px;
 }
 
 .hero-content p {
-    font-size: 20px;
-    font-weight: 400;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+  color: #e0e0e0;
 }
 
+/* Button */
 .hero-content button {
-    background-color: gray;
-    color: white;
-    border: none;
-    padding: 12px 30px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    font-weight: 500;
+  background-color: #f7a600;
+  color: black;
+  border: none;
+  padding: 14px 34px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .hero-content button:hover {
-    background-color: #fff;
-    color: black;
+  background-color: #fff;
+  color: black;
 }
 
-.hero-indicator {
-    position: absolute;
-    bottom: 60px;
-    left: 8%;
-    display: flex;
-    gap: 14px;
-    z-index: 2;
-}
+/* ================= NAV ARROWS ================= */
 
 .nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 40px;
-  background-color: #fff;
-  padding: 10px;
+  font-size: 32px;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 12px;
   border-radius: 50%;
-  color: rgb(61, 59, 59);
-  z-index: 2;
+  color: #3d3b3b;
+  z-index: 3;
   cursor: pointer;
+  transition: transform 0.2s ease;
 }
-.nav.prev{
-    left: 20px;
+
+.nav:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nav.prev {
+  left: 25px;
 }
 
 .nav.next {
-    right: 20px;
+  right: 25px;
+}
+
+/* ================= INDICATOR ================= */
+
+.hero-indicator {
+  position: absolute;
+  bottom: 70px;
+  left: 8%;
+  display: flex;
+  gap: 16px;
+  z-index: 2;
 }
 
 .bar {
-    width: 32px;
-    height: 2px;
-    background-color: rgba(255, 255, 255, 0.35);
-    cursor: pointer;
+  width: 34px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
 }
 
 .bar.active {
-    background: #fff;
+  background-color: #fff;
 }
 
+/* ================= SCROLL HINT ================= */
+
 .scroll-hint {
-    position: absolute;
-    bottom: 2px;
-    left: 50%;
-    transform: translate(-50%);
-    text-align: center;
-    opacity: 0.8;
-    font-size: 12px;
-    cursor: pointer;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 2;
+  font-size: 12px;
+  color: white;
+  opacity: 0.85;
 }
 
 .mouse {
-    width: 18px;
-    height: 30px;
-    border: 2px solid white;
-    border-radius: 12px;
-    margin: 0 auto 6px;
-    cursor: pointer;
+  width: 18px;
+  height: 30px;
+  border: 2px solid white;
+  border-radius: 12px;
+  margin: 0 auto 6px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+  .hero-content h1 {
+    font-size: 44px;
+  }
+
+  .hero-content {
+    left: 6%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    left: 5%;
+    top: 50%;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .nav {
+    display: none;
+  }
 }
